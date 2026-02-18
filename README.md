@@ -25,7 +25,7 @@ On first run, `run.sh` creates a virtualenv and installs `pandas` and `reportlab
 
 | Section | Contents |
 |---------|----------|
-| 1 | Topic Priority Ranking — all 10 subject areas ranked by BftB score |
+| 1 | Topic Priority Ranking — all 9 subject areas ranked by BftB score |
 | 2 | Topic Detail Pages — per-topic requirement list with affected scouts |
 | 3 | Scout Pages by Patrol — each patrol opens with its own priority ranking, followed by one page per scout |
 

@@ -167,7 +167,7 @@ def build_story(group_data, scout_data):
 
     n_scouts = len(scout_data)
     stats = Table(
-        [[str(n_scouts), '3', '10'], ['Scouts', 'Patrols', 'Topics']],
+        [[str(n_scouts), '3', '9'], ['Scouts', 'Patrols', 'Topics']],
         colWidths=[1.4*inch, 1.4*inch, 1.4*inch])
     stats.setStyle(TableStyle([
         ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'), ('FONTSIZE', (0,0), (-1,0), 22),

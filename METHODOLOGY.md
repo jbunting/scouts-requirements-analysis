@@ -69,7 +69,7 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 |------|-------------|
 | Scout | 1a. Scout Oath & Law, 1c. Salute & Sign, 1d. First Class Badge, 1f. Pledge of Allegiance, 2a. Describe Youth Leadership, 2b. Describe Advancement, 2c. Describe Ranks, 2d. Describe Merit Badges, 3a. Patrol Method, 3b. Patrol Spirit |
 | Tenderfoot | 7a. Flag basics, 7b. Service project |
-| Second Class | 8a. Flag ceremony, 8b. Flag respect, 8e. 2 Hours of Service, 9a. Personal Safety, 9b. Understand bullying |
+| Second Class | 8a. Flag ceremony, 8b. Flag respect, 8d. Compare 3 prices, 8e. 2 Hours of Service, 9a. Personal Safety, 9b. Understand bullying |
 | First Class | 9a. Discuss citizenship, 9b. Study an environmental issue, 9d. Complete service project(s) |
 
 ### First Aid & Safety
@@ -97,7 +97,7 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 | Rank | Requirements |
 |------|-------------|
 | Scout | 4a. Knots (3), 4b. Whip and fuse rope |
-| Tenderfoot | 3a. Square knot, 3b. Two half-hitches, 3c. Taut-line hitch, 3d. Wood tools |
+| Tenderfoot | 3a. Square knot, 3b. Two half-hitches, 3c. Taut-line hitch, 3d. Wood tools, 8. EDGE method |
 | Second Class | 2f. Sheet bend, 2g. Bowline |
 | First Class | 3a. Know lashing uses, 3b. Demonstrate knots, 3c. Demonstrate lashings, 3d. Lash camp gadget |
 
@@ -134,13 +134,6 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 
 > Note: `1a. Participation` (Second Class) and `1a. Participate in 10 events` (First Class) are in the **Other** bucket.
 
-### Financial & Personal Development
-| Rank | Requirements |
-|------|-------------|
-| Tenderfoot | 8. EDGE method |
-| Second Class | 8d. Compare 3 prices |
-
-> Note: `8c. Plan an earning goal` is in the **Other** bucket (requires parent/guardian).
 
 ---
 
