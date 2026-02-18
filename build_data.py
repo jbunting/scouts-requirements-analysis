@@ -241,7 +241,9 @@ OTHER_REQS = {
 
 
 def main():
-    csv_path = sys.argv[1] if len(sys.argv) > 1 else CSV_PATH
+    csv_path       = sys.argv[1] if len(sys.argv) > 1 else CSV_PATH
+    group_data_out = sys.argv[2] if len(sys.argv) > 2 else GROUP_DATA_OUT
+    scout_data_out = sys.argv[3] if len(sys.argv) > 3 else SCOUT_DATA_OUT
     df = pd.read_csv(csv_path)
     df = df.rename(columns={df.columns[0]: 'Name'})
 
@@ -289,7 +291,7 @@ def main():
                 })
         group_data[group_name] = reqs
 
-    with open(GROUP_DATA_OUT, 'w') as f:
+    with open(group_data_out, 'w') as f:
         json.dump(group_data, f, indent=2)
 
     # ── scout_data ────────────────────────────────────────────────────────────
@@ -333,10 +335,10 @@ def main():
         scout_data[name]['total_outstanding'] = sum(len(v) for v in scout_data[name]['topics'].values())
         scout_data[name]['total_other'] = len(scout_data[name]['other'])
 
-    with open(SCOUT_DATA_OUT, 'w') as f:
+    with open(scout_data_out, 'w') as f:
         json.dump(scout_data, f, indent=2)
 
-    print(f"Scouts: {len(scout_data)}  |  group_data -> {GROUP_DATA_OUT}  |  scout_data -> {SCOUT_DATA_OUT}")
+    print(f"Scouts: {len(scout_data)}  |  group_data -> {group_data_out}  |  scout_data -> {scout_data_out}")
     print()
     for name, sd in scout_data.items():
         print(f"  {name:<22} {sd['patrol']:<10} {sd['rank']:<14} "
