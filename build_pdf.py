@@ -34,15 +34,15 @@ BG_CARD = HexColor('#F8F9FA')
 GOLD    = HexColor('#C8880D')
 GREEN   = HexColor('#2E7D32')
 
-P_AXOLOTL = HexColor('#5B4FCC')
-P_CATFISH  = HexColor('#2A7B30')
-P_SHARK    = HexColor('#B02020')
+P_AXOLOTL  = HexColor('#AA3377')
+P_CATFISH  = HexColor('#D55E00')
+P_SHARK    = HexColor('#0072B2')
 
 RANK_C = {
-    'Scout':        HexColor('#C8880D'),
-    'Tenderfoot':   HexColor('#2D7DD2'),
-    'Second Class': HexColor('#2A7B30'),
-    'First Class':  HexColor('#B02020'),
+    'Scout':        HexColor('#E69F00'),
+    'Tenderfoot':   HexColor('#56B4E9'),
+    'Second Class': HexColor('#009E73'),
+    'First Class':  HexColor('#5C2D91'),
     '—':            MUTED,
 }
 PATROL_C = {'Axolotl': P_AXOLOTL, 'Catfish': P_CATFISH, 'Shark': P_SHARK}
@@ -184,16 +184,16 @@ def build_story(group_data, scout_data):
             S('cap', fontName='Helvetica', fontSize=7.5, textColor=MED, leading=11)),
         sp(28), hr(0.5, BORDER, 2, 12),
         Paragraph(
-            '  <font name="Helvetica-Bold" size="8" color="#5B4FCC">■ Axolotl</font>    '
-            '<font name="Helvetica-Bold" size="8" color="#2A7B30">■ Catfish</font>    '
-            '<font name="Helvetica-Bold" size="8" color="#B02020">■ Shark</font>',
+            f'  <font name="Helvetica-Bold" size="8" color="{chex(P_AXOLOTL)}">■ Axolotl</font>    '
+            f'<font name="Helvetica-Bold" size="8" color="{chex(P_CATFISH)}">■ Catfish</font>    '
+            f'<font name="Helvetica-Bold" size="8" color="{chex(P_SHARK)}">■ Shark</font>',
             S('lg', fontName='Helvetica', alignment=TA_CENTER, leading=12)),
         sp(6),
         Paragraph(
-            '<font name="Helvetica-Bold" size="7.5" color="#C8880D">● Scout</font>    '
-            '<font name="Helvetica-Bold" size="7.5" color="#2D7DD2">● Tenderfoot</font>    '
-            '<font name="Helvetica-Bold" size="7.5" color="#2A7B30">● Second Class</font>    '
-            '<font name="Helvetica-Bold" size="7.5" color="#B02020">● First Class</font>',
+            f'<font name="Helvetica-Bold" size="7.5" color="{chex(RANK_C["Scout"])}">● Scout</font>    '
+            f'<font name="Helvetica-Bold" size="7.5" color="{chex(RANK_C["Tenderfoot"])}">● Tenderfoot</font>    '
+            f'<font name="Helvetica-Bold" size="7.5" color="{chex(RANK_C["Second Class"])}">● Second Class</font>    '
+            f'<font name="Helvetica-Bold" size="7.5" color="{chex(RANK_C["First Class"])}">● First Class</font>',
             S('rl', fontName='Helvetica', alignment=TA_CENTER, leading=12)),
         PageBreak(),
     ]

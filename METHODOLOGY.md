@@ -215,14 +215,18 @@ The output is a PDF (US Letter, portrait) generated with Python's `reportlab` li
 ### Color Scheme
 | Element | Color |
 |---------|-------|
-| Axolotl patrol | Purple `#5B4FCC` |
-| Catfish patrol | Green `#2A7B30` |
-| Shark patrol | Red `#B02020` |
-| Scout rank | Gold `#C8880D` |
-| Tenderfoot rank | Blue `#2D7DD2` |
-| Second Class rank | Green `#2A7B30` |
-| First Class rank | Red `#B02020` |
+| Axolotl patrol | Deep magenta `#AA3377` |
+| Catfish patrol | Vermillion `#D55E00` |
+| Shark patrol | Deep blue `#0072B2` |
+| Scout rank | Orange `#E69F00` |
+| Tenderfoot rank | Sky blue `#56B4E9` |
+| Second Class rank | Bluish green `#009E73` |
+| First Class rank | Deep purple `#5C2D91` |
 | Topic accent / BftB | Gold `#C8880D` |
+
+**Color selection guidelines:**
+1. **No color reuse between patrols and ranks.** Patrol colors and rank colors must be distinct — no same or visually similar hues shared across the two groups.
+2. **Colorblind accessibility.** Colors are drawn from the Okabe-Ito and Paul Tol colorblind-safe palettes, which are validated to be distinguishable under deuteranopia, protanopia, and tritanopia. When adding or changing colors, verify the full set remains distinguishable under colorblindness simulations.
 
 ---
 
