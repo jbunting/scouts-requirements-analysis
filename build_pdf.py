@@ -47,7 +47,7 @@ RANK_C = {
 }
 PATROL_C = {'Axolotl': P_AXOLOTL, 'Catfish': P_CATFISH, 'Shark': P_SHARK}
 
-RANK_INIT  = {'Scout': 'S', 'Tenderfoot': 'T', 'Second Class': '2C', 'First Class': 'FC'}
+RANK_INIT  = {'Scout': 'S', 'Tenderfoot': 'T', 'Second Class': '2C', 'First Class': '1C'}
 RANK_LEVEL = {'—': 0, 'Scout': 1, 'Tenderfoot': 2, 'Second Class': 3, 'First Class': 4}
 
 def completion_weight(req_rank, scout_rank):
@@ -317,7 +317,7 @@ def build_story(group_data, scout_data):
         Paragraph('Section 3: Scout Requirements by Patrol',
             S('sec3', fontName='Helvetica-Bold', fontSize=15, textColor=DARK, leading=19, spaceAfter=3)),
         Paragraph("One page per scout. Topics ordered by BftB priority. "
-                  "Rank initial: S=Scout · T=Tenderfoot · 2C=Second Class · FC=First Class. "
+                  "Rank initial: S=Scout · T=Tenderfoot · 2C=Second Class · 1C=First Class. "
                   "'Other' section lists requirements to complete independently.",
             S('sub3', fontName='Helvetica', fontSize=9, textColor=MUTED, leading=13, spaceAfter=10)),
         PageBreak(),
