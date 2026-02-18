@@ -149,13 +149,42 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 ### Formula
 
 ```
-BftB = Total Completions ÷ Unique Active Requirements
+BftB = Weighted Completions ÷ Unique Active Requirements
 ```
 
 Where:
-- **Total Completions** = sum across all active requirements of the number of scouts who still need that requirement
+- **Weighted Completions** = sum across all active requirements of the *weighted* count of scouts who still need that requirement (see rank-distance weighting below)
 - **Unique Active Requirements** = number of requirements in the topic where at least one scout still needs it
 - **Active requirement** = a requirement that at least one scout still needs (requirements that no one needs are excluded from scoring and topic detail pages)
+
+### Rank-Distance Weighting
+
+Each (scout, requirement) completion is weighted by:
+
+```
+weight = 1 / √(rank_distance)
+```
+
+Where `rank_distance` = requirement's rank level − scout's current rank level, using:
+
+| Rank | Level |
+|------|-------|
+| (none) | 0 |
+| Scout | 1 |
+| Tenderfoot | 2 |
+| Second Class | 3 |
+| First Class | 4 |
+
+A scout always needs a requirement at least one rank above their own (enforced by eligibility rules), so `rank_distance` is always ≥ 1.
+
+| Distance | Weight |
+|----------|--------|
+| 1 (next rank) | 1.00 |
+| 2 | 0.71 |
+| 3 | 0.58 |
+| 4 | 0.50 |
+
+**Rationale:** A requirement that is far above a scout's current rank is still completable and counts toward advancement, but it is less immediately actionable than a requirement in their very next rank. The `1/√(distance)` discount is intentionally mild — a First Class requirement for a brand-new scout still counts at half value rather than being ignored.
 
 ### Why this formula?
 
@@ -164,13 +193,15 @@ This formula rewards two things simultaneously:
 1. **Breadth** — topics where many scouts need requirements score higher
 2. **Overlap** — topics where scouts share the *same* requirements score higher than topics where each scout needs *different* requirements
 
-Example: If 10 scouts each need the same 3 swimming requirements, BftB = 30/3 = **10.0**. If 10 scouts each need a unique set of 3 requirements (no overlap), BftB = 10/10 = **1.0** — even though the total need is identical. The first scenario is better for a troop session because teaching once satisfies everyone.
+The rank-distance weighting adds a third factor:
+
+3. **Immediacy** — topics where the requirements are close to scouts' current rank score higher than topics where scouts are working far ahead
 
 ### What BftB does NOT capture
 
 - Time/effort required per requirement
 - Whether requirements are prerequisites for each other
-- Scout advancement proximity (a Second Class scout about to make First Class might be worth prioritizing)
+- Rank completion proximity (a scout with 2 remaining requirements to next rank might warrant extra prioritization)
 
 These are potential future enhancements.
 
@@ -206,7 +237,7 @@ One table listing all 10 topics ranked by BftB score. Columns:
 - Subject Area (top 3 in gold/bold)
 - Scouts Reached
 - Teachable Reqs (active reqs only)
-- Total Completions
+- Wtd. Completions (weighted by rank distance, 1 decimal)
 - % of All Work (this topic's completions ÷ all completions across all topics)
 - BftB Score
 
@@ -229,6 +260,8 @@ Then for each active requirement (sorted in rank order: Scout → Tenderfoot →
 
 Scout order: Axolotl patrol → Catfish patrol → Shark patrol. Within each patrol, scouts appear in CSV order.
 
+**Patrol divider page:** Before each patrol's scouts, a full-page patrol header shows a Topic Priority Ranking table filtered to that patrol's scouts only. BftB is computed the same way as Section 1 but counting only completions and scouts within the patrol. Topics with zero completions for the patrol are omitted. The "% of Patrol Work" column shows each topic's share of that patrol's total weighted completions.
+
 **Page header:** Scout name (large), patrol name and color, current rank, topic req count, other req count.
 
 **Main content:** Two-column spatial grid. Topics are ordered by BftB priority (highest-value first). Topics are balanced left/right by requirement count. No full requirement text — just:
@@ -243,7 +276,7 @@ Scout order: Axolotl patrol → Catfish patrol → Shark patrol. Within each pat
 
 The following ideas were discussed but not yet implemented:
 
-- **Advancement proximity weighting** — weight scouts who are closer to their next rank more heavily (e.g., a scout with 5 remaining requirements is worth more BftB than one with 40)
+- **Rank completion proximity weighting** — weight scouts who are closer to completing their next rank more heavily (e.g., a scout with 5 remaining requirements to next rank is worth more BftB than one with 40). Distinct from rank-distance weighting (§5), which discounts individual requirements; this would adjust per-scout contribution based on overall rank progress.
 - **Session-based planning view** — given a 2-hour meeting, which combination of requirements can be taught together (same physical setup, same instructor skills)?
 - **Prerequisite chains** — some requirements explicitly require earlier ones (6c fitness before 7a fitness). Surface these dependencies in the per-scout view.
 - **Summer camp integration** — mark requirements that are typically completed at summer camp as lower priority for troop meetings
@@ -256,9 +289,22 @@ The following ideas were discussed but not yet implemented:
 To regenerate the report with new data:
 
 1. Export a new CSV from Scoutbook (same report settings, Scout through First Class)
-2. Provide the CSV and this methodology document to Claude
-3. Ask Claude to regenerate using the same methodology, or describe any changes you want
+2. Place the CSV in the `input/` directory (or pass it as an argument)
+3. Run `./run.sh` from the project root — it handles environment setup, dependencies, and both pipeline steps automatically
 
-The full Python data-build script (`build_data.py`) and PDF-generation script (`build_pdf.py`) should also be preserved if available, as they are the canonical implementation of this methodology.
+```bash
+./run.sh                          # auto-detects CSV in input/
+./run.sh path/to/export.csv       # explicit path
+```
 
-To iterate on methodology, describe the change you want and reference the relevant section above. For example: "Update Section 5 to add advancement proximity weighting" or "Add a new topic group for Leadership requirements."
+Output is written to `output/troop930_advancement_analysis.pdf`.
+
+**Manual steps** (if needed):
+```bash
+python3 build_data.py <csv> <group_data.json> <scout_data.json>
+python3 build_pdf.py  <group_data.json> <scout_data.json> <output.pdf>
+```
+
+The full Python data-build script (`build_data.py`) and PDF-generation script (`build_pdf.py`) are the canonical implementation of this methodology.
+
+To iterate on methodology, describe the change you want and reference the relevant section above. For example: "Update Section 5 to add rank completion proximity weighting" or "Add a new topic group for Leadership requirements."
