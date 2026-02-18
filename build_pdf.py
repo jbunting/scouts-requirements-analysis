@@ -7,6 +7,7 @@ Run: python3 build_pdf.py
 """
 
 import json
+import math
 import sys
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
@@ -46,7 +47,13 @@ RANK_C = {
 }
 PATROL_C = {'Axolotl': P_AXOLOTL, 'Catfish': P_CATFISH, 'Shark': P_SHARK}
 
-RANK_INIT = {'Scout': 'S', 'Tenderfoot': 'T', 'Second Class': '2C', 'First Class': 'FC'}
+RANK_INIT  = {'Scout': 'S', 'Tenderfoot': 'T', 'Second Class': '2C', 'First Class': 'FC'}
+RANK_LEVEL = {'—': 0, 'Scout': 1, 'Tenderfoot': 2, 'Second Class': 3, 'First Class': 4}
+
+def completion_weight(req_rank, scout_rank):
+    """1/sqrt(distance) discount: closer requirements are worth more."""
+    distance = max(1, RANK_LEVEL.get(req_rank, 1) - RANK_LEVEL.get(scout_rank, 0))
+    return 1 / math.sqrt(distance)
 
 def chex(c):
     return '#{:02X}{:02X}{:02X}'.format(int(c.red*255), int(c.green*255), int(c.blue*255))
@@ -108,7 +115,7 @@ def calc_scores(group_data):
     scores = []
     for gname, reqs in group_data.items():
         active = [r for r in reqs if r['needs']]
-        tc = sum(len(r['needs']) for r in active)
+        tc = sum(completion_weight(r['rank'], s['rank']) for r in active for s in r['needs'])
         scouts_reached = len(set(s['name'] for r in active for s in r['needs']))
         bftb = round(tc / len(active), 2) if active else 0
         scores.append({
@@ -123,7 +130,8 @@ def calc_scores_for_patrol(group_data, patrol):
     scores = []
     for gname, reqs in group_data.items():
         active = [r for r in reqs if any(s['patrol'] == patrol for s in r['needs'])]
-        tc = sum(sum(1 for s in r['needs'] if s['patrol'] == patrol) for r in active)
+        tc = sum(completion_weight(r['rank'], s['rank'])
+                 for r in active for s in r['needs'] if s['patrol'] == patrol)
         scouts_reached = len(set(s['name'] for r in active for s in r['needs'] if s['patrol'] == patrol))
         bftb = round(tc / len(active), 2) if active else 0
         if tc > 0:
@@ -194,18 +202,18 @@ def build_story(group_data, scout_data):
     story += [
         Paragraph('Section 1: Topic Priority Ranking',
             S('sec', fontName='Helvetica-Bold', fontSize=15, textColor=DARK, leading=19, spaceAfter=3)),
-        Paragraph('BftB = total completions achievable ÷ requirements to teach. '
-                  'Rewards both breadth and overlap — scouts sharing requirements means '
-                  'one session serves everyone.',
+        Paragraph('BftB = weighted completions ÷ requirements to teach. '
+                  'Each completion is discounted by 1/√(rank distance) — '
+                  'a next-rank requirement counts fully; a distant one counts less.',
             S('sub', fontName='Helvetica', fontSize=9, textColor=MUTED, leading=13, spaceAfter=10)),
     ]
 
-    hdr = ['#', 'Subject Area', 'Scouts\nReached', 'Teachable\nReqs', 'Total\nCompletions', '% of All\nWork', 'BftB\nScore']
+    hdr = ['#', 'Subject Area', 'Scouts\nReached', 'Teachable\nReqs', 'Wtd.\nCompletions', '% of All\nWork', 'BftB\nScore']
     tdata = [hdr]
     for i, s in enumerate(scores):
         pct = round(s['completions'] / total_completions_all * 100, 1) if total_completions_all else 0
         tdata.append([str(i+1), s['group'], str(s['scouts']),
-                      str(s['active_reqs']), str(s['completions']), f'{pct}%', str(s['bftb'])])
+                      str(s['active_reqs']), f'{s["completions"]:.1f}', f'{pct}%', str(s['bftb'])])
 
     t = Table(tdata, colWidths=[0.28*inch, 2.2*inch, 0.7*inch, 0.75*inch, 0.82*inch, 0.65*inch, 0.7*inch])
     ts = TableStyle([
@@ -350,12 +358,12 @@ def build_story(group_data, scout_data):
 
         if patrol_scores:
             p_hdr = ['#', 'Subject Area', 'Scouts\nReached', 'Teachable\nReqs',
-                     'Total\nCompletions', '% of Patrol\nWork', 'BftB\nScore']
+                     'Wtd.\nCompletions', '% of Patrol\nWork', 'BftB\nScore']
             p_tdata = [p_hdr]
             for row_num, s in enumerate(patrol_scores, 1):
                 pct = round(s['completions'] / patrol_total * 100, 1) if patrol_total else 0
                 p_tdata.append([str(row_num), s['group'], str(s['scouts']),
-                                str(s['active_reqs']), str(s['completions']), f'{pct}%', str(s['bftb'])])
+                                str(s['active_reqs']), f'{s["completions"]:.1f}', f'{pct}%', str(s['bftb'])])
             pt = Table(p_tdata, colWidths=[0.28*inch, 2.2*inch, 0.7*inch, 0.75*inch, 0.82*inch, 0.72*inch, 0.63*inch])
             pts = TableStyle([
                 ('BACKGROUND', (0,0), (-1,0), DARK), ('TEXTCOLOR', (0,0), (-1,0), WHITE),
