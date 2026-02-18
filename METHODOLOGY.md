@@ -1,0 +1,264 @@
+# Troop 930 Advancement Focus Analysis — Methodology & Report Specification
+
+This document captures the full methodology, data rules, and report format for the Troop 930 Advancement Focus Analysis. Feed this back to Claude along with a fresh data export to regenerate or iterate on the report.
+
+---
+
+## 1. Data Source
+
+**Input file:** `ReportBuilder_Advancement_Requirements_Status_Up_to_1st_Class__*.csv`
+
+Exported from Scoutbook's Report Builder → Advancement → Requirements Status, filtered to Scout rank through First Class. The first column (unnamed in the export, renamed to `Name`) contains scout names. Each subsequent requirement column contains either `Approved`, `Awarded`, or is blank/NaN.
+
+**Key columns used:**
+- `Name` — scout name
+- `Sub Unit` — patrol name
+- `Current Rank` — scout's current rank
+- One column per requirement, named exactly as it appears in Scoutbook (some have trailing tabs, e.g. `3b. Hike 5 miles\t`)
+
+A requirement counts as **complete** if its value is `Approved` or `Awarded`. All other values (blank, NaN) count as **incomplete**.
+
+---
+
+## 2. Scout Exclusions
+
+Scouts excluded entirely from all calculations and output:
+- **Tommy Troy** — excluded by request
+
+To add/remove exclusions, update the `EXCLUDE_SCOUT` set in the data-build script.
+
+---
+
+## 3. Requirement Exclusions
+
+Requirements are divided into three buckets:
+
+### 3a. Topic Requirements
+Requirements that can be completed in a troop or patrol environment. These are the core of the scoring and topic detail pages.
+
+### 3b. "Other" Requirements
+Requirements that are real advancement requirements but cannot be completed in a troop/patrol setting — excluded from scoring but shown in a separate section on each scout's page:
+
+| Key | Reason excluded |
+|-----|----------------|
+| Scout `1b. Scout Spirit` | Scout spirit — subjective/ongoing |
+| Tenderfoot `9. Scout spirit` | Scout spirit |
+| Second Class `10. Scout spirit` | Scout spirit |
+| Second Class `1a. Participation` | Participation (attend 5 events) |
+| First Class `1a. Participate in 10 events` | Participation (attend 10 events) |
+| First Class `10. Invite a friend to Scouts` | Individual action, can't do as group |
+| Scout `6a. Protection from Child Abuse` | Requires parent/guardian |
+| Scout `6b. Personal Safety Awareness` | Requires parent/guardian |
+| Second Class `8c. Plan an earning goal` | Requires parent/guardian |
+| Second Class `3b. Hike 5 miles` | Requires parent/guardian approval |
+
+### 3c. Silently Excluded (not shown anywhere)
+Requirements that are process steps, not skill demonstrations:
+
+- All **Scoutmaster Conference** requirements (`7. Scoutmaster conference`, `10. Scoutmaster conference`, `11. Scoutmaster conference`)
+- All **Board of Review** requirements (`11. Board of review`, `12. Board of review`)
+
+---
+
+## 4. Topic Groupings
+
+Requirements are grouped into 10 subject areas. Each group lists requirements by rank tier. **Rank eligibility is enforced:** a scout only "needs" a requirement if it belongs to a rank above their current rank.
+
+### Citizenship & Scout Values
+| Rank | Requirements |
+|------|-------------|
+| Scout | 1a. Scout Oath & Law, 1c. Salute & Sign, 1d. First Class Badge, 1f. Pledge of Allegiance, 2a. Describe Youth Leadership, 2b. Describe Advancement, 2c. Describe Ranks, 2d. Describe Merit Badges, 3a. Patrol Method, 3b. Patrol Spirit |
+| Tenderfoot | 7a. Flag basics, 7b. Service project |
+| Second Class | 8a. Flag ceremony, 8b. Flag respect, 8e. 2 Hours of Service, 9a. Personal Safety, 9b. Understand bullying |
+| First Class | 9a. Discuss citizenship, 9b. Study an environmental issue, 9d. Complete service project(s) |
+
+### First Aid & Safety
+| Rank | Requirements |
+|------|-------------|
+| Scout | 5. Knife safety |
+| Tenderfoot | 4a. First Aid, 4b. Poisonous plants, 4c. Injury prevention, 4d. First-aid kit |
+| Second Class | 6a. First aid, 6b. Hurry case actions, 6c. Injury prevention, 6d. Emergency responses, 6e. Car accident response |
+| First Class | 7a. Bandages, 7b. Transport others, 7c. Heart attack, 7d. Utility hazards, 7e. Emergency plan, 7f. Potable water |
+
+### Swimming & Water Safety
+| Rank | Requirements |
+|------|-------------|
+| Second Class | 5a. Know safe swim, 5b. Beginner swim test, 5c. Water rescues, 5d. Swimming rescues |
+| First Class | 6a. BSA swim test, 6b. Safety Afloat, 6c. Boat parts, 6d. Show boating body position, 6e. Line rescue |
+
+### Cooking & Fire
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 2a. Help cook a meal, 2b. Show cooking safety, 2c. Explain patrol eating |
+| Second Class | 2a. Explain cooking fires, 2b. Prepare cooking fire, 2c. Build a fire, 2d. Camp stove, 2e. Plan & Cook Meal |
+| First Class | 2a. Plan a campout menu |
+
+### Knots & Lashings
+| Rank | Requirements |
+|------|-------------|
+| Scout | 4a. Knots (3), 4b. Whip and fuse rope |
+| Tenderfoot | 3a. Square knot, 3b. Two half-hitches, 3c. Taut-line hitch, 3d. Wood tools |
+| Second Class | 2f. Sheet bend, 2g. Bowline |
+| First Class | 3a. Know lashing uses, 3b. Demonstrate knots, 3c. Demonstrate lashings, 3d. Lash camp gadget |
+
+### Navigation & Hiking
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 5a. Buddy system, 5b. Explain actions if lost, 5c. Safe Hiking Rules, 5d. Why it is important to hike on trails |
+| Second Class | 3a. Orient a map, 3c. Describe hike hazards, 3d. Demonstrate navigation |
+| First Class | 4a. Orienteering course, 4b. GPS use |
+
+> Note: `3b. Hike 5 miles` is in the **Other** bucket (requires parent/guardian).
+
+### Fitness & Health
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 6a. Fitness benchmark, 6b. Improvement plan, 6c. Test fitness plan |
+| Second Class | 7a. Be physically active, 7b. Reflection & Goal Setting, 7c. Substance Abuse Risks |
+| First Class | 8a. Be physically active, 8b. Reflection & Goal Setting |
+
+### Nature & Environment
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 4b. Poisonous plants |
+| Second Class | 4. Identify wild animals |
+| First Class | 5a. Identify native plants, 5b. Weather forecasts, 5c. Hazardous weather, 5d. Local weather |
+
+### Camping & Outdoor Ethics
+| Rank | Requirements |
+|------|-------------|
+| Scout | 1e. Outdoor Code |
+| Tenderfoot | 1a. Prepare to camp, 1b. Sleep in tent, 1c. Outdoor Code |
+| Second Class | 1b. Leave No Trace Seven Principles, 1c. Select patrol camp site |
+| First Class | 1b. Tread Lightly! |
+
+> Note: `1a. Participation` (Second Class) and `1a. Participate in 10 events` (First Class) are in the **Other** bucket.
+
+### Financial & Personal Development
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 8. EDGE method |
+| Second Class | 8d. Compare 3 prices |
+
+> Note: `8c. Plan an earning goal` is in the **Other** bucket (requires parent/guardian).
+
+---
+
+## 5. Scoring: Bang-for-the-Buck (BftB)
+
+### Formula
+
+```
+BftB = Total Completions ÷ Unique Active Requirements
+```
+
+Where:
+- **Total Completions** = sum across all active requirements of the number of scouts who still need that requirement
+- **Unique Active Requirements** = number of requirements in the topic where at least one scout still needs it
+- **Active requirement** = a requirement that at least one scout still needs (requirements that no one needs are excluded from scoring and topic detail pages)
+
+### Why this formula?
+
+This formula rewards two things simultaneously:
+
+1. **Breadth** — topics where many scouts need requirements score higher
+2. **Overlap** — topics where scouts share the *same* requirements score higher than topics where each scout needs *different* requirements
+
+Example: If 10 scouts each need the same 3 swimming requirements, BftB = 30/3 = **10.0**. If 10 scouts each need a unique set of 3 requirements (no overlap), BftB = 10/10 = **1.0** — even though the total need is identical. The first scenario is better for a troop session because teaching once satisfies everyone.
+
+### What BftB does NOT capture
+
+- Time/effort required per requirement
+- Whether requirements are prerequisites for each other
+- Scout advancement proximity (a Second Class scout about to make First Class might be worth prioritizing)
+
+These are potential future enhancements.
+
+---
+
+## 6. Report Structure
+
+The output is a PDF (US Letter, portrait) generated with Python's `reportlab` library.
+
+### Page Layout
+- Top header bar (dark): troop name, report title, page number
+- Bottom footer: "Patrol Leaders & Senior Patrol Leader Reference"
+- Margins: ~0.55" left/right, ~0.6" top, ~0.5" bottom
+
+### Color Scheme
+| Element | Color |
+|---------|-------|
+| Axolotl patrol | Purple `#5B4FCC` |
+| Catfish patrol | Green `#2A7B30` |
+| Shark patrol | Red `#B02020` |
+| Scout rank | Gold `#C8880D` |
+| Tenderfoot rank | Blue `#2D7DD2` |
+| Second Class rank | Green `#2A7B30` |
+| First Class rank | Red `#B02020` |
+| Topic accent / BftB | Gold `#C8880D` |
+
+---
+
+### Section 1: Topic Priority Ranking (summary table)
+
+One table listing all 10 topics ranked by BftB score. Columns:
+- Rank (#)
+- Subject Area (top 3 in gold/bold)
+- Scouts Reached
+- Teachable Reqs (active reqs only)
+- Total Completions
+- % of All Work (this topic's completions ÷ all completions across all topics)
+- BftB Score
+
+### Section 2: Topic Detail Pages (one page break per topic, topics in BftB order)
+
+Each topic opens with:
+- A header block showing topic name, scout count, req count, total completions, BftB score
+- A "Most Affected →" row listing scouts sorted by how many requirements in this topic they still need (most → least), color-coded by patrol
+
+Then for each active requirement (sorted in rank order: Scout → Tenderfoot → Second Class → First Class):
+- Rank color dot + rank label + requirement label + "N scouts" count + "X% of topic"
+- Full requirement text (italic)
+- "NEEDS:" line with scout names, color-coded by patrol, patrol initial in parentheses
+
+**Excluded from topic pages:**
+- Requirements that nobody needs
+- The "Done" count and done scout list (not needed for planning purposes)
+
+### Section 3: Scout Pages (one page per scout, scouts grouped by patrol)
+
+Scout order: Axolotl patrol → Catfish patrol → Shark patrol. Within each patrol, scouts appear in CSV order.
+
+**Page header:** Scout name (large), patrol name and color, current rank, topic req count, other req count.
+
+**Main content:** Two-column spatial grid. Topics are ordered by BftB priority (highest-value first). Topics are balanced left/right by requirement count. No full requirement text — just:
+- Topic name (gold, uppercase)
+- Per requirement: colored dot (rank color) + label + rank initial (S / T / 2C / FC)
+
+**Other section** (below the grid, if applicable): Simple list of excluded requirements the scout still needs — no scoring, no text. Labeled "OTHER (complete independently)". Includes scout spirit, participation, parent/guardian reqs, invite-a-friend.
+
+---
+
+## 7. Future Methodology Iterations to Consider
+
+The following ideas were discussed but not yet implemented:
+
+- **Advancement proximity weighting** — weight scouts who are closer to their next rank more heavily (e.g., a scout with 5 remaining requirements is worth more BftB than one with 40)
+- **Session-based planning view** — given a 2-hour meeting, which combination of requirements can be taught together (same physical setup, same instructor skills)?
+- **Prerequisite chains** — some requirements explicitly require earlier ones (6c fitness before 7a fitness). Surface these dependencies in the per-scout view.
+- **Summer camp integration** — mark requirements that are typically completed at summer camp as lower priority for troop meetings
+- **Rank completion proximity** — a per-scout view showing "X requirements away from next rank" to identify scouts who just need a push
+
+---
+
+## 8. Regeneration Instructions
+
+To regenerate the report with new data:
+
+1. Export a new CSV from Scoutbook (same report settings, Scout through First Class)
+2. Provide the CSV and this methodology document to Claude
+3. Ask Claude to regenerate using the same methodology, or describe any changes you want
+
+The full Python data-build script (`build_data.py`) and PDF-generation script (`build_pdf.py`) should also be preserved if available, as they are the canonical implementation of this methodology.
+
+To iterate on methodology, describe the change you want and reference the relevant section above. For example: "Update Section 5 to add advancement proximity weighting" or "Add a new topic group for Leadership requirements."
