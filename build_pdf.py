@@ -119,6 +119,21 @@ def calc_scores(group_data):
     scores.sort(key=lambda x: -x['bftb'])
     return scores
 
+def calc_scores_for_patrol(group_data, patrol):
+    scores = []
+    for gname, reqs in group_data.items():
+        active = [r for r in reqs if any(s['patrol'] == patrol for s in r['needs'])]
+        tc = sum(sum(1 for s in r['needs'] if s['patrol'] == patrol) for r in active)
+        scouts_reached = len(set(s['name'] for r in active for s in r['needs'] if s['patrol'] == patrol))
+        bftb = round(tc / len(active), 2) if active else 0
+        if tc > 0:
+            scores.append({
+                'group': gname, 'scouts': scouts_reached,
+                'active_reqs': len(active), 'completions': tc, 'bftb': bftb,
+            })
+    scores.sort(key=lambda x: -x['bftb'])
+    return scores
+
 # ── Build story ────────────────────────────────────────────────────────────────
 def build_story(group_data, scout_data):
     scores = calc_scores(group_data)
@@ -307,6 +322,63 @@ def build_story(group_data, scout_data):
         pc = PATROL_C[patrol]
         pch = chex(pc)
         scouts_in = [(n, sd) for n, sd in scout_data.items() if sd['patrol'] == patrol]
+
+        # ── Patrol priority ranking page ───────────────────────────────────────
+        patrol_scores = calc_scores_for_patrol(group_data, patrol)
+        patrol_total = sum(s['completions'] for s in patrol_scores)
+
+        pat_hdr_tbl = Table([[
+            Paragraph(f'<b>{patrol} Patrol</b>',
+                S(f'ph_{patrol}', fontName='Helvetica-Bold', fontSize=20, textColor=WHITE, leading=24)),
+            Paragraph('Topic Priority Ranking',
+                S(f'phr_{patrol}', fontName='Helvetica-Bold', fontSize=11,
+                  textColor=WHITE, leading=14, alignment=TA_RIGHT)),
+        ]], colWidths=[3.5*inch, 2.7*inch])
+        pat_hdr_tbl.setStyle(TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), pc),
+            ('LEFTPADDING', (0,0), (-1,-1), 14), ('RIGHTPADDING', (0,0), (-1,-1), 14),
+            ('TOPPADDING', (0,0), (-1,-1), 14), ('BOTTOMPADDING', (0,0), (-1,-1), 14),
+            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+        ]))
+
+        story.append(pat_hdr_tbl)
+        story.append(sp(6))
+        story.append(Paragraph(
+            'Topics ranked by patrol-level BftB score — '
+            'one session in a higher-ranked topic delivers more completions for this patrol.',
+            S(f'psub_{patrol}', fontName='Helvetica', fontSize=9, textColor=MUTED, leading=13, spaceAfter=6)))
+
+        if patrol_scores:
+            p_hdr = ['#', 'Subject Area', 'Scouts\nReached', 'Teachable\nReqs',
+                     'Total\nCompletions', '% of Patrol\nWork', 'BftB\nScore']
+            p_tdata = [p_hdr]
+            for row_num, s in enumerate(patrol_scores, 1):
+                pct = round(s['completions'] / patrol_total * 100, 1) if patrol_total else 0
+                p_tdata.append([str(row_num), s['group'], str(s['scouts']),
+                                str(s['active_reqs']), str(s['completions']), f'{pct}%', str(s['bftb'])])
+            pt = Table(p_tdata, colWidths=[0.28*inch, 2.2*inch, 0.7*inch, 0.75*inch, 0.82*inch, 0.72*inch, 0.63*inch])
+            pts = TableStyle([
+                ('BACKGROUND', (0,0), (-1,0), DARK), ('TEXTCOLOR', (0,0), (-1,0), WHITE),
+                ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'), ('FONTSIZE', (0,0), (-1,0), 7.5),
+                ('ALIGN', (0,0), (-1,0), 'CENTER'),
+                ('ROWBACKGROUNDS', (0,1), (-1,-1), [WHITE, BG_ALT]),
+                ('FONTNAME', (0,1), (-1,-1), 'Helvetica'), ('FONTSIZE', (0,1), (-1,-1), 9),
+                ('ALIGN', (0,1), (0,-1), 'CENTER'), ('ALIGN', (2,1), (-1,-1), 'CENTER'),
+                ('TEXTCOLOR', (6,1), (6,-1), GOLD), ('FONTNAME', (6,1), (6,-1), 'Helvetica-Bold'),
+                ('GRID', (0,0), (-1,-1), 0.4, BORDER),
+                ('TOPPADDING', (0,0), (-1,-1), 5), ('BOTTOMPADDING', (0,0), (-1,-1), 5),
+                ('LEFTPADDING', (0,0), (-1,-1), 5), ('RIGHTPADDING', (0,0), (-1,-1), 5),
+            ])
+            for r in range(1, min(4, len(p_tdata))):
+                pts.add('BACKGROUND', (1,r), (1,r), HexColor('#FFF8E7'))
+                pts.add('FONTNAME', (1,r), (1,r), 'Helvetica-Bold')
+            pt.setStyle(pts)
+            story.append(pt)
+        else:
+            story.append(Paragraph('✓ No outstanding requirements for this patrol.',
+                S(f'pnone_{patrol}', fontName='Helvetica', fontSize=9, textColor=GREEN, leading=12)))
+
+        story.append(PageBreak())
 
         for name, sd in scouts_in:
             rank = sd['rank']
