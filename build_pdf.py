@@ -481,13 +481,13 @@ def build_story(group_data, scout_data):
 
             # ── Other requirements ────────────────────────────────────────────
             if sd['other']:
-                story.append(sp(10))
+                story.append(sp(6))
                 other_header = Table([[
                     Paragraph(
-                        '<font name="Helvetica-Bold" size="7.5" color="#6B7A9F">OTHER</font>  '
-                        '<font size="7" color="#9999BB">— complete independently (spirit, participation, parent/guardian)</font>',
-                        S(f'oh_{name[:8]}', fontName='Helvetica', fontSize=7.5, textColor=MUTED, leading=11)),
-                ]], colWidths=[6.1*inch])
+                        '<font name="Helvetica-Bold" size="7" color="#6B7A9F">OTHER</font>  '
+                        '<font size="6.5" color="#9999BB">— complete independently (spirit, participation, service, parent/guardian)</font>',
+                        S(f'oh_{name[:8]}', fontName='Helvetica', fontSize=7, textColor=MUTED, leading=11)),
+                ]], colWidths=[col_w * 2])
                 other_header.setStyle(TableStyle([
                     ('BACKGROUND', (0,0), (-1,-1), BG_ALT),
                     ('LINEABOVE', (0,0), (-1,0), 1, BORDER),
@@ -496,12 +496,40 @@ def build_story(group_data, scout_data):
                     ('BOTTOMPADDING', (0,0), (-1,-1), 4),
                 ]))
                 story.append(other_header)
+
+                other_chips = []
                 for oreq in sd['other']:
-                    story.append(Paragraph(
-                        f'<font size="7" color="#9999BB">○</font>  '
-                        f'<font size="7.5">{oreq["label"]}</font>',
-                        S(f'or_{name[:4]}_{oreq["label"][:6]}', fontName='Helvetica',
-                          fontSize=7.5, leading=10, leftIndent=12, spaceBefore=2)))
+                    orank  = oreq['key'].split('|||')[0]
+                    orrc   = chex(RANK_C.get(orank, MUTED))
+                    orinit = RANK_INIT.get(orank, '?')
+                    uid = f'or_{name[:4]}_{oreq["label"][:6]}'
+                    other_chips.append(Paragraph(
+                        f'<font color="{orrc}" size="7">○</font> '
+                        f'<font size="7.5">{oreq["label"]}</font>'
+                        f'<font size="6" color="{orrc}"> {orinit}</font>',
+                        S(uid, fontName='Helvetica', fontSize=7.5, leading=10, leftIndent=8, spaceBefore=3)))
+
+                left_o, right_o, lc, rco = [], [], 0, 0
+                for item in other_chips:
+                    if lc <= rco:
+                        left_o.append(item); lc += 1
+                    else:
+                        right_o.append(item); rco += 1
+                max_o = max(len(left_o), len(right_o), 1)
+                while len(left_o)  < max_o: left_o.append(Spacer(1, 1))
+                while len(right_o) < max_o: right_o.append(Spacer(1, 1))
+
+                other_grid = Table([[left_o[i], right_o[i]] for i in range(max_o)],
+                                   colWidths=[col_w, col_w])
+                other_grid.setStyle(TableStyle([
+                    ('TOPPADDING',    (0,0), (-1,-1), 0),
+                    ('BOTTOMPADDING', (0,0), (-1,-1), 0),
+                    ('LEFTPADDING',   (0,0), (-1,-1), 6),
+                    ('RIGHTPADDING',  (0,0), (-1,-1), 6),
+                    ('VALIGN',        (0,0), (-1,-1), 'TOP'),
+                    ('LINEAFTER',     (0,0), (0,-1), 0.4, BORDER),
+                ]))
+                story.append(other_grid)
 
             story.append(PageBreak())
 
