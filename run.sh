@@ -8,8 +8,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="$SCRIPT_DIR/.venv"
 INPUT_DIR="$SCRIPT_DIR/input"
 OUTPUT_DIR="$SCRIPT_DIR/output"
-GROUP_DATA="$SCRIPT_DIR/group_data.json"
-SCOUT_DATA="$SCRIPT_DIR/scout_data.json"
+GROUP_DATA="$SCRIPT_DIR/data/group_data.json"
+SCOUT_DATA="$SCRIPT_DIR/data/scout_data.json"
 PDF_OUT="$OUTPUT_DIR/troop930_advancement_analysis.pdf"
 
 # ── Find CSV ──────────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ pip install --quiet --upgrade pip
 pip install --quiet pandas reportlab
 
 # ── Run ───────────────────────────────────────────────────────────────────────
-mkdir -p "$OUTPUT_DIR"
+mkdir -p "$OUTPUT_DIR" "$SCRIPT_DIR/data"
 
 echo "Processing CSV..."
 python3 "$SCRIPT_DIR/build_data.py" "$CSV_PATH" "$GROUP_DATA" "$SCOUT_DATA"
