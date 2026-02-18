@@ -136,11 +136,10 @@ GROUPINGS = {
                          "1f. Pledge of Allegiance", "2a. Describe Youth Leadership",
                          "2b. Describe Advancement", "2c. Describe Ranks", "2d. Describe Merit Badges",
                          "3a. Patrol Method", "3b. Patrol Spirit"],
-        "Tenderfoot":   ["7a. Flag basics", "7b. Service project"],
+        "Tenderfoot":   ["7a. Flag basics"],
         "Second Class": ["8a. Flag ceremony", "8b. Flag respect", "8d. Compare 3 prices\t",
-                         "8e. 2 Hours of Service", "9a. Personal Safety", "9b. Understand bullying\t"],
-        "First Class":  ["9a. Discuss citizenship", "9b. Study an environmental issue",
-                         "9d. Complete service project(s)"],
+                         "9a. Personal Safety", "9b. Understand bullying\t"],
+        "First Class":  ["9a. Discuss citizenship", "9b. Study an environmental issue"],
     },
     "First Aid & Safety": {
         "Scout":        ["5. Knife safety"],
@@ -195,8 +194,15 @@ GROUPINGS = {
     "Camping & Outdoor Ethics": {
         "Scout":        ["1e. Outdoor Code"],
         "Tenderfoot":   ["1a. Prepare to camp", "1b. Sleep in tent", "1c. Outdoor Code"],
-        "Second Class": ["1b. Leave No Trace Seven Principles", "1c. Select patrol camp site"],
+        "Second Class": ["1b. Leave No Trace Seven Principles", "1c. Select patrol camp site",
+                         "3b. Hike 5 miles\t"],
         "First Class":  ["1b. Tread Lightly!"],
+    },
+    "Service Projects": {
+        "Scout": [],
+        "Tenderfoot":   ["7b. Service project"],
+        "Second Class": ["8e. 2 Hours of Service"],
+        "First Class":  ["9d. Complete service project(s)"],
     },
 }
 
@@ -230,9 +236,6 @@ OTHER_REQS = {
     "Second Class|||8c. Plan an earning goal": (
         "8c. Plan an earning goal", 3, "8c. Plan an earning goal",
         "With your parents or guardian, decide on an amount of money that you would like to earn, based on the cost of a specific item you would like to purchase. Develop a written plan to earn the amount agreed upon and follow that plan."),
-    "Second Class|||3b. Hike 5 miles": (
-        "3b. Hike 5 miles\t", 3, "3b. Hike 5 miles",
-        "Using a compass and a map, take a 5-mile hike (or 10-mile bike ride) approved by your adult leader and your parent or guardian."),
 }
 
 

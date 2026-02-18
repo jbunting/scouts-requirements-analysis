@@ -50,7 +50,6 @@ Requirements that are real advancement requirements but cannot be completed in a
 | Scout `6a. Protection from Child Abuse` | Requires parent/guardian |
 | Scout `6b. Personal Safety Awareness` | Requires parent/guardian |
 | Second Class `8c. Plan an earning goal` | Requires parent/guardian |
-| Second Class `3b. Hike 5 miles` | Requires parent/guardian approval |
 
 ### 3c. Silently Excluded (not shown anywhere)
 Requirements that are process steps, not skill demonstrations:
@@ -68,9 +67,9 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 | Rank | Requirements |
 |------|-------------|
 | Scout | 1a. Scout Oath & Law, 1c. Salute & Sign, 1d. First Class Badge, 1f. Pledge of Allegiance, 2a. Describe Youth Leadership, 2b. Describe Advancement, 2c. Describe Ranks, 2d. Describe Merit Badges, 3a. Patrol Method, 3b. Patrol Spirit |
-| Tenderfoot | 7a. Flag basics, 7b. Service project |
-| Second Class | 8a. Flag ceremony, 8b. Flag respect, 8d. Compare 3 prices, 8e. 2 Hours of Service, 9a. Personal Safety, 9b. Understand bullying |
-| First Class | 9a. Discuss citizenship, 9b. Study an environmental issue, 9d. Complete service project(s) |
+| Tenderfoot | 7a. Flag basics |
+| Second Class | 8a. Flag ceremony, 8b. Flag respect, 8d. Compare 3 prices, 9a. Personal Safety, 9b. Understand bullying |
+| First Class | 9a. Discuss citizenship, 9b. Study an environmental issue |
 
 ### First Aid & Safety
 | Rank | Requirements |
@@ -108,8 +107,6 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 | Second Class | 3a. Orient a map, 3c. Describe hike hazards, 3d. Demonstrate navigation |
 | First Class | 4a. Orienteering course, 4b. GPS use |
 
-> Note: `3b. Hike 5 miles` is in the **Other** bucket (requires parent/guardian).
-
 ### Fitness & Health
 | Rank | Requirements |
 |------|-------------|
@@ -129,11 +126,17 @@ Requirements are grouped into 10 subject areas. Each group lists requirements by
 |------|-------------|
 | Scout | 1e. Outdoor Code |
 | Tenderfoot | 1a. Prepare to camp, 1b. Sleep in tent, 1c. Outdoor Code |
-| Second Class | 1b. Leave No Trace Seven Principles, 1c. Select patrol camp site |
+| Second Class | 1b. Leave No Trace Seven Principles, 1c. Select patrol camp site, 3b. Hike 5 miles |
 | First Class | 1b. Tread Lightly! |
 
 > Note: `1a. Participation` (Second Class) and `1a. Participate in 10 events` (First Class) are in the **Other** bucket.
 
+### Service Projects
+| Rank | Requirements |
+|------|-------------|
+| Tenderfoot | 7b. Service project (1 hour) |
+| Second Class | 8e. 2 Hours of Service |
+| First Class | 9d. Complete service project(s) (3 hours) |
 
 ---
 
